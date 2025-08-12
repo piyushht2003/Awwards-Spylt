@@ -1,5 +1,7 @@
 <div align="center">
+  <a target="_blank">
     <img src="public/images/Final.png" style="border-radius:10px;" alt="Awwwards Website Preview" width="800"/>
+  </a
 </div>
 
 <br/>
@@ -40,7 +42,7 @@ This project showcases a premium website that won **Awwwards Site of the Day**, 
 
 ```bash
 # Clone the repository
-git clone https://github.com/piyushht2003/Awwards-fluffy-enigma.git
+git clone https://github.com/piyushht2003/Awwards-Spylt.git
 
 # Navigate to project directory
 cd gsap-awwwards-website
@@ -56,7 +58,7 @@ npm run dev
 
 ```bash
 # 1. Clone the repo
-git clone [https://github.com/piyushht2003/Awwards-fluffy-enigma.git](https://github.com/piyushht2003/Awwards-fluffy-enigma.git)
+git clone [https://github.com/piyushht2003/Awwards-Spylt.git](https://github.com/piyushht2003/Awwards-Spylt.git)
 
 # 2. Install dependencies
 npm install
@@ -463,3 +465,14 @@ export { flavorlists, nutrientLists, cards };
 
 </details>
 
+## Assets
+
+- 🎥 Videos: [`/public/videos`](https://github.com/Fullstack-Empire/GSAP-Awwwards-Website/tree/main/public/videos)
+- 📚 Fonts: [`/public/fonts`](https://github.com/Fullstack-Empire/GSAP-Awwwards-Website/tree/main/public/fonts)
+- 🖼️ Images: [`/public/images`](https://github.com/Fullstack-Empire/GSAP-Awwwards-Website/tree/main/public/images)
+
+## Community
+
+Join the community and connect with other developers!
+
+[![Discord](https://img.shields.io/discord/your-server-id?label=Join%20Discord&logo=discord&style=for-the-badge&color=5865F2)](https://discord.gg/cbtfr4BHF9)
