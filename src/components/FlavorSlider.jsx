@@ -12,56 +12,43 @@ const FlavorSlider = () => {
   });
 
   useGSAP(() => {
-    const scrollAmount = sliderRef.current.scrollWidth - window.innerWidth;
+  const scrollAmount = sliderRef.current.scrollWidth - window.innerWidth;
 
-    if (!isTablet) {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: ".flavor-section",
-          start: "2% top",
-          end: `+=${scrollAmount + 1500}px`,
-          scrub: true,
-          pin: true,
-        },
-      });
-
-      tl.to(".flavor-section", {
-        x: `-${scrollAmount + 1500}px`,
-        ease: "power1.inOut",
-      });
-    }
-
-    const titleTl = gsap.timeline({
+  if (!isTablet) {
+    const tl = gsap.timeline({
       scrollTrigger: {
         trigger: ".flavor-section",
-        start: "top top",
-        end: "bottom 80%",
-        scrub: true,
+        start: "2% top",
+        end: `+=${scrollAmount + 1500}px`,
+        scrub: 1, // smoother scrub
+        pin: true,
+        anticipatePin: 1, // reduces pin jump
+        invalidateOnRefresh: true, // recalculates on resize
       },
     });
 
-    titleTl
-      .to(".first-text-split", {
-        xPercent: -30,
-        ease: "power1.inOut",
-      })
-      .to(
-        ".flavor-text-scroll",
-        {
-          xPercent: -22,
-          ease: "power1.inOut",
-        },
-        "<"
-      )
-      .to(
-        ".second-text-split",
-        {
-          xPercent: -10,
-          ease: "power1.inOut",
-        },
-        "<"
-      );
+    tl.to(".flavor-section", {
+      x: `-${scrollAmount + 1500}px`,
+      ease: "none", // no acceleration/deceleration
+    });
+  }
+
+  const titleTl = gsap.timeline({
+    scrollTrigger: {
+      trigger: ".flavor-section",
+      start: "top top",
+      end: "bottom 80%",
+      scrub: 1,
+      anticipatePin: 1,
+    },
   });
+
+  titleTl
+    .to(".first-text-split", { xPercent: -30, ease: "none" })
+    .to(".flavor-text-scroll", { xPercent: -22, ease: "none" }, "<")
+    .to(".second-text-split", { xPercent: -10, ease: "none" }, "<");
+});
+
 
   return (
     <div ref={sliderRef} className="slider-wrapper">

@@ -14,31 +14,30 @@ gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
 const App = () => {
   useGSAP(() => {
+  window.addEventListener("load", () => {
     ScrollSmoother.create({
-      smooth: 3,
+      wrapper: "#smooth-wrapper",
+      content: "#smooth-content",
+      smooth: 2,
       effects: true,
     });
   });
+});
+
 
   return (
-    <main>
-      <NavBar />
-      <div id="smooth-wrapper">
-        <div id="smooth-content">
-          <HeroSection />
-          <MessageSection />
-          <FlavorSection />
-          <NutritionSection />
-
-          <div>
-            <BenefitSection />
-            <TestimonialSection />
-          </div>
-
-          <FooterSection />
-        </div>
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+        <NavBar />
+        <HeroSection />
+        <MessageSection />
+        <FlavorSection />
+        <NutritionSection />
+        <BenefitSection />
+        <TestimonialSection />
+        <FooterSection />
       </div>
-    </main>
+    </div>
   );
 };
 
